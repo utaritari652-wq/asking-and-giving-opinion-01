@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fun English with Miss Tari - Asking & Giving Opinion</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Fredoka (Ceria & Rounded) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            pink: '#FF85A2',
+                            yellow: '#FFDC7F',
+                            blue: '#7FCDFF',
+                            purple: '#BCA0FF',
+                            green: '#86EFAC',
+                            darkpink: '#F43F5E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #FFF5F7;
+            background-image: radial-gradient(#FFD1DC 1.5px, transparent 1.5px), radial-gradient(#FFD1DC 1.5px, #FFF5F7 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        .bubbly-shadow {
+            box-shadow: 0 8px 0px 0px rgba(0, 0, 0, 0.1);
+        }
+        .card-pop {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-pop:hover {
+            transform: translateY(-5px) rotate(1deg);
+        }
+        /* Drag and Drop Custom Styles */
+        .drag-card {
+            cursor: grab;
+            user-select: none;
+        }
+        .drag-card:active {
+            cursor: grabbing;
+        }
+        .drop-zone {
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .drop-zone.drag-over {
+            background-color: #FEF08A !important;
+            transform: scale(1.03);
+        }
+        .selected-card {
+            border: 4px dashed #FF85A2 !important;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-16 text-slate-700">
+
+    <!-- HEADER & BANNER -->
+    <header class="bg-white border-b-8 border-brand-pink relative overflow-hidden">
+        <!-- Sun Decoration -->
+        <div class="absolute -top-10 -left-10 w-32 h-32 bg-brand-yellow rounded-full opacity-60 animate-pulse"></div>
+        <div class="absolute top-4 right-10 w-20 h-20 bg-brand-blue rounded-full opacity-40"></div>
+        
+        <div class="max-w-5xl mx-auto px-4 py-8 text-center relative z-10">
+            <!-- Cartoon Mascots -->
+            <div class="flex justify-center items-center gap-6 mb-4">
+                <!-- Mascot Left (Book) -->
+                <svg class="w-16 h-16 animate-bounce" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="15" width="60" height="70" rx="10" fill="#FF85A2" stroke="#333" stroke-width="4"/>
+                    <rect x="25" y="20" width="50" height="10" rx="3" fill="#FFF"/>
+                    <circle cx="40" cy="50" r="6" fill="#333"/>
+                    <circle cx="60" cy="50" r="6" fill="#333"/>
+                    <path d="M 45 65 Q 50 70 55 65" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 10 50 Q 18 55 20 45" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M 90 50 Q 82 55 80 45" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                
+                <div class="bg-brand-yellow border-4 border-slate-800 px-6 py-2 rounded-full transform -rotate-2 bubbly-shadow">
+                    <span class="text-xl md:text-2xl font-bold text-slate-800">✨ ENGLISH CLASS GRADE 8 ✨</span>
+                </div>
+                
+                <!-- Mascot Right (Pencil) -->
+                <svg class="w-16 h-16 animate-pulse" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 40 10 L 60 10 L 65 70 L 50 90 L 35 70 Z" fill="#7FCDFF" stroke="#333" stroke-width="4"/>
+                    <path d="M 35 70 L 65 70" stroke="#333" stroke-width="4"/>
+                    <path d="M 50 90 L 45 80 L 55 80 Z" fill="#FFA3B1" stroke="#333" stroke-width="4"/>
+                    <circle cx="45" cy="40" r="5" fill="#333"/>
+                    <circle cx="55" cy="40" r="5" fill="#333"/>
+                    <path d="M 47 50 Q 50 53 53 50" stroke="#333" stroke-width="3" fill="none"/>
+                </svg>
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-black text-slate-800 tracking-wide mb-2">
+                Asking & Giving Opinion
+            </h1>
+            <p class="text-lg md:text-xl font-bold text-slate-600 mb-4">
+                Belajar Mengutarakan Pendapat dengan Seru!
+            </p>
+            
+            <!-- Signature Badge -->
+            <div class="inline-block bg-brand-pink text-white font-bold px-6 py-2 rounded-2xl border-4 border-slate-800 rotate-1 bubbly-shadow text-lg">
+                💖 Created by <span class="underline decoration-yellow-300">Miss Tari</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-5xl mx-auto px-4 mt-10">
+
+        <!-- NAV TABS -->
+        <div class="flex flex-wrap justify-center gap-4 mb-10">
+            <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn bg-brand-purple border-4 border-slate-800 px-6 py-3 rounded-2xl font-bold text-lg text-slate-800 bubbly-shadow transform hover:scale-105 transition active:scale-95">
+                📖 1. Pelajari Materi
+            </button>
+            <button onclick="switchTab('kuis-pg')" id="btn-kuis-pg" class="tab-btn bg-white border-4 border-slate-800 px-6 py-3 rounded-2xl font-bold text-lg text-slate-800 bubbly-shadow transform hover:scale-105 transition active:scale-95">
+                ✏️ 2. Pilihan Ganda (10)
+            </button>
+            <button onclick="switchTab('kuis-drag')" id="btn-kuis-drag" class="tab-btn bg-white border-4 border-slate-800 px-6 py-3 rounded-2xl font-bold text-lg text-slate-800 bubbly-shadow transform hover:scale-105 transition active:scale-95">
+                🎮 3. Drag & Drop (10)
+            </button>
+        </div>
+
+        <!-- ================= SECTION 1: MATERI ================= -->
+        <section id="section-materi" class="tab-content block animate-fadeIn">
+            <!-- Greeting Box -->
+            <div class="bg-white border-4 border-slate-800 rounded-3xl p-6 mb-8 bubbly-shadow relative">
+                <div class="flex flex-col md:flex-row items-center gap-6">
+                    <!-- Cartoon Miss Tari Avatar -->
+                    <div class="w-28 h-28 bg-brand-pink rounded-full border-4 border-slate-800 flex items-center justify-center overflow-hidden shrink-0">
+                        <svg class="w-24 h-24 mt-2" viewBox="0 0 100 100">
+                            <!-- Hair back -->
+                            <circle cx="50" cy="45" r="30" fill="#4A2E2B" />
+                            <!-- Head -->
+                            <circle cx="50" cy="50" r="24" fill="#FFDBB5" stroke="#333" stroke-width="3"/>
+                            <!-- Glasses -->
+                            <rect x="32" y="42" width="14" height="10" rx="3" fill="none" stroke="#E11D48" stroke-width="3"/>
+                            <rect x="54" y="42" width="14" height="10" rx="3" fill="none" stroke="#E11D48" stroke-width="3"/>
+                            <line x1="46" y1="47" x2="54" y2="47" stroke="#E11D48" stroke-width="3"/>
+                            <!-- Eyes -->
+                            <circle cx="39" cy="47" r="2.5" fill="#333"/>
+                            <circle cx="61" cy="47" r="2.5" fill="#333"/>
+                            <!-- Smile -->
+                            <path d="M 44 60 Q 50 66 56 60" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <!-- Hair Front / Hijab/Ribbon -->
+                            <path d="M 24 45 C 30 20, 70 20, 76 45" fill="none" stroke="#4A2E2B" stroke-width="8" stroke-linecap="round"/>
+                            <!-- Cute Bow -->
+                            <path d="M 28 25 L 38 32 L 28 39 Z" fill="#FF85A2" stroke="#333" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black text-brand-darkpink">Hello, Great Students! 👋</h3>
+                        <p class="text-lg text-slate-600 mt-2">
+                            Pernahkah kamu ingin menanyakan pendapat temanmu mengenai sesuatu? Atau ingin memberikan opinimu tentang sebuah film atau makanan? Hari ini, bersama <strong>Miss Tari</strong>, kita akan belajar cara menanyakan (<span class="underline decoration-brand-pink decoration-2 font-bold">Asking Opinion</span>) dan memberikan (<span class="underline decoration-brand-blue decoration-2 font-bold">Giving Opinion</span>) pendapat dalam Bahasa Inggris. Let's start!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Big Concept Card Grid -->
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <!-- ASKING OPINION CARD -->
+                <div class="bg-brand-yellow/30 border-4 border-slate-800 rounded-3xl p-6 bubbly-shadow card-pop flex flex-col justify-between">
+                    <div>
+                        <div class="bg-brand-yellow text-slate-800 font-bold border-4 border-slate-800 inline-block px-4 py-1 rounded-full text-lg mb-4">
+                            🤔 Asking Opinion
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">Bagaimana cara menanyakan pendapat?</h4>
+                        <p class="text-slate-600 mb-6">Gunakan ekspresi ramah ini ketika kamu ingin mendengar pemikiran orang lain:</p>
+                        
+                        <!-- List of expressions -->
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-yellow px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">1</span>
+                                <p class="font-bold text-slate-800">"What do you think of...?" <span class="text-xs text-slate-500 block">(Bagaimana pendapatmu tentang...?)</span></p>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-yellow px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">2</span>
+                                <p class="font-bold text-slate-800">"What is your opinion about...?" <span class="text-xs text-slate-500 block">(Apa pendapatmu tentang...?)</span></p>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-yellow px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">3</span>
+                                <p class="font-bold text-slate-800">"How do you feel about...?" <span class="text-xs text-slate-500 block">(Bagaimana perasaanmu tentang...?)</span></p>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-yellow px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">4</span>
+                                <p class="font-bold text-slate-800">"Do you think...?" <span class="text-xs text-slate-500 block">(Apakah menurutmu...?)</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-3 bg-white/70 border border-dashed border-slate-800 rounded-xl text-sm text-slate-600 italic">
+                        💡 <strong>Contoh:</strong> "What do you think of our new class?"
+                    </div>
+                </div>
+
+                <!-- GIVING OPINION CARD -->
+                <div class="bg-brand-blue/30 border-4 border-slate-800 rounded-3xl p-6 bubbly-shadow card-pop flex flex-col justify-between">
+                    <div>
+                        <div class="bg-brand-blue text-slate-800 font-bold border-4 border-slate-800 inline-block px-4 py-1 rounded-full text-lg mb-4">
+                            💬 Giving Opinion
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">Bagaimana cara memberikan pendapat?</h4>
+                        <p class="text-slate-600 mb-6">Gunakan awalan kalimat ini untuk menyampaikan pendapat pribadimu:</p>
+                        
+                        <!-- List of expressions -->
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-blue px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">1</span>
+                                <p class="font-bold text-slate-800">"I think..." <span class="text-xs text-slate-500 block">(Saya pikir...)</span></p>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-blue px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">2</span>
+                                <p class="font-bold text-slate-800">"In my opinion..." <span class="text-xs text-slate-500 block">(Menurut pendapat saya...)</span></p>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-blue px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">3</span>
+                                <p class="font-bold text-slate-800">"Personally, I feel that..." <span class="text-xs text-slate-500 block">(Secara pribadi, saya merasa bahwa...)</span></p>
+                            </div>
+                            <div class="bg-white p-3 rounded-2xl border-2 border-slate-800 flex items-center gap-3">
+                                <span class="bg-brand-blue px-3 py-1 rounded-xl text-sm font-bold border border-slate-800">4</span>
+                                <p class="font-bold text-slate-800">"I believe that..." <span class="text-xs text-slate-500 block">(Saya percaya bahwa...)</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-3 bg-white/70 border border-dashed border-slate-800 rounded-xl text-sm text-slate-600 italic">
+                        💡 <strong>Contoh:</strong> "I think our new class is very comfortable!"
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPLEMENTARY MATERIAL: AGREEING & DISAGREEING -->
+            <div class="bg-brand-pink/20 border-4 border-slate-800 rounded-3xl p-6 mb-10 bubbly-shadow">
+                <div class="text-center mb-6">
+                    <div class="bg-brand-pink text-white font-bold border-4 border-slate-800 inline-block px-4 py-1 rounded-full text-lg mb-2">
+                        🤝 Agreeing & Disagreeing
+                    </div>
+                    <h3 class="text-2xl font-bold">Menyetujui atau Menolak Pendapat</h3>
+                    <p class="text-slate-600">Setelah mendengarkan opini, kita bisa setuju (Agree) atau tidak setuju (Disagree):</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Agreeing -->
+                    <div class="bg-white p-5 rounded-2xl border-4 border-emerald-400">
+                        <h4 class="text-lg font-bold text-emerald-600 mb-3"><i class="fa-solid fa-circle-check"></i> Agreeing (Setuju)</h4>
+                        <ul class="space-y-2 text-slate-700">
+                            <li>✨ <strong>"I completely agree with you."</strong> <br><span class="text-xs text-slate-500">(Saya sangat setuju denganmu.)</span></li>
+                            <li>✨ <strong>"You're absolutely right!"</strong> <br><span class="text-xs text-slate-500">(Kamu benar sekali!)</span></li>
+                            <li>✨ <strong>"That's exactly what I think."</strong> <br><span class="text-xs text-slate-500">(Itu persis seperti yang kupikirkan.)</span></li>
+                        </ul>
+                    </div>
+                    <!-- Disagreeing -->
+                    <div class="bg-white p-5 rounded-2xl border-4 border-rose-400">
+                        <h4 class="text-lg font-bold text-rose-600 mb-3"><i class="fa-solid fa-circle-xmark"></i> Disagreeing (Tidak Setuju)</h4>
+                        <ul class="space-y-2 text-slate-700">
+                            <li>✨ <strong>"I don't think so."</strong> <br><span class="text-xs text-slate-500">(Saya rasa tidak begitu.)</span></li>
+                            <li>✨ <strong>"I disagree with that."</strong> <br><span class="text-xs text-slate-500">(Saya tidak setuju dengan hal itu.)</span></li>
+                            <li>✨ <strong>"I'm not sure about that."</strong> <br><span class="text-xs text-slate-500">(Saya kurang yakin tentang hal itu.)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAT / DIALOGUE EXAMPLE (COMIC STYLE) -->
+            <div class="bg-white border-4 border-slate-800 rounded-3xl p-6 mb-8 bubbly-shadow">
+                <h3 class="text-2xl font-bold text-center text-slate-800 mb-6">💬 Dialogue Example / Contoh Percakapan</h3>
+                <div class="flex flex-col gap-4 max-w-2xl mx-auto">
+                    <!-- Bubble Left (Rian) -->
+                    <div class="flex gap-3 items-start">
+                        <div class="w-12 h-12 bg-brand-blue rounded-full border-2 border-slate-800 flex items-center justify-center shrink-0">👦</div>
+                        <div class="bg-brand-blue/20 border-2 border-slate-800 p-4 rounded-2xl rounded-tl-none relative">
+                            <span class="block font-bold text-xs text-slate-500">Rian</span>
+                            <p class="font-bold text-slate-800">"What is your opinion about our school's new garden, Hana?"</p>
+                            <span class="text-xs text-brand-darkpink italic block mt-1">(Asking Opinion)</span>
+                        </div>
+                    </div>
+                    <!-- Bubble Right (Hana) -->
+                    <div class="flex gap-3 items-start flex-row-reverse">
+                        <div class="w-12 h-12 bg-brand-pink rounded-full border-2 border-slate-800 flex items-center justify-center shrink-0">👧</div>
+                        <div class="bg-brand-pink/20 border-2 border-slate-800 p-4 rounded-2xl rounded-tr-none relative">
+                            <span class="block font-bold text-xs text-slate-500">Hana</span>
+                            <p class="font-bold text-slate-800">"Personally, I feel that it is very beautiful and cozy. Many flowers make the air so fresh!"</p>
+                            <span class="text-xs text-brand-darkpink italic block mt-1">(Giving Opinion)</span>
+                        </div>
+                    </div>
+                    <!-- Bubble Left (Rian) -->
+                    <div class="flex gap-3 items-start">
+                        <div class="w-12 h-12 bg-brand-blue rounded-full border-2 border-slate-800 flex items-center justify-center shrink-0">👦</div>
+                        <div class="bg-brand-blue/20 border-2 border-slate-800 p-4 rounded-2xl rounded-tl-none relative">
+                            <span class="block font-bold text-xs text-slate-500">Rian</span>
+                            <p class="font-bold text-slate-800">"You're absolutely right! I love reading books there during break time."</p>
+                            <span class="text-xs text-brand-darkpink italic block mt-1">(Agreeing)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMPT TO START QUIZ -->
+            <div class="text-center mt-10">
+                <button onclick="switchTab('kuis-pg')" class="bg-brand-pink text-white text-xl font-bold border-4 border-slate-800 px-8 py-4 rounded-2xl bubbly-shadow hover:scale-105 active:scale-95 transition">
+                    Ayo Mulai Latihan Kuis! 🚀
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 2: MULTIPLE CHOICE ================= -->
+        <section id="section-kuis-pg" class="tab-content hidden animate-fadeIn">
+            <div class="bg-white border-4 border-slate-800 rounded-3xl p-6 mb-8 bubbly-shadow">
+                <div class="flex items-center justify-between border-b-4 border-slate-100 pb-4 mb-6">
+                    <h3 class="text-2xl font-black text-slate-800">✏️ Multiple Choice Quiz</h3>
+                    <div class="bg-brand-pink text-white px-4 py-1 rounded-full font-bold border-2 border-slate-800" id="pg-progress">
+                        Pertanyaan 1 / 10
+                    </div>
+                </div>
+
+                <!-- Quiz Area -->
+                <div id="pg-quiz-box">
+                    <!-- Dynamic Question -->
+                    <div id="pg-question" class="text-xl font-bold text-slate-800 mb-6 bg-brand-yellow/20 p-4 rounded-2xl border-2 border-slate-800">
+                        Loading question...
+                    </div>
+                    <!-- Dynamic Options -->
+                    <div class="grid gap-4" id="pg-options">
+                        <!-- Options buttons populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Feedback Message -->
+                <div id="pg-feedback" class="mt-6 p-4 rounded-2xl border-4 border-slate-800 hidden">
+                    <!-- Correct/Incorrect message -->
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-between items-center mt-8 pt-4 border-t-4 border-slate-100">
+                    <button id="btn-pg-prev" onclick="prevPGQuestion()" class="bg-slate-300 border-2 border-slate-800 px-4 py-2 rounded-xl font-bold text-slate-700 hidden">Sebelumnya</button>
+                    <span class="font-bold text-lg text-slate-600">Skor: <span id="current-score-text">0</span>/100</span>
+                    <button id="btn-pg-next" onclick="nextPGQuestion()" class="bg-brand-blue border-2 border-slate-800 px-6 py-2 rounded-xl font-bold text-slate-800 hover:scale-105 active:scale-95 transition">Selanjutnya ➡️</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 3: DRAG & DROP ================= -->
+        <section id="section-kuis-drag" class="tab-content hidden animate-fadeIn">
+            <div class="bg-white border-4 border-slate-800 rounded-3xl p-6 mb-8 bubbly-shadow">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-black text-slate-800">🎮 Drag & Drop Sorting Game</h3>
+                    <p class="text-slate-600 mt-2">
+                        Kelompokkan 10 kartu ekspresi di bawah ini ke dalam keranjang yang tepat! 
+                        <br><span class="text-xs bg-brand-yellow px-2 py-1 rounded font-bold text-slate-700">CARA MAIN:</span> Geser kartu, atau klik kartu lalu klik keranjang tujuannya!
+                    </p>
+                </div>
+
+                <!-- Main Layout -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    
+                    <!-- COLUMN 1: BASKET ASKING -->
+                    <div id="basket-asking" data-category="asking" class="drop-zone bg-brand-yellow/10 border-4 border-dashed border-brand-yellow/80 p-4 rounded-3xl min-h-[250px] flex flex-col items-center">
+                        <div class="bg-brand-yellow text-slate-800 font-bold border-2 border-slate-800 px-4 py-1 rounded-full text-center text-sm mb-4">
+                            🤔 Asking Opinion (<span id="count-asking">0</span>)
+                        </div>
+                        <div class="w-full space-y-2 drop-area" id="zone-asking"></div>
+                    </div>
+
+                    <!-- COLUMN 2: BASKET GIVING -->
+                    <div id="basket-giving" data-category="giving" class="drop-zone bg-brand-blue/10 border-4 border-dashed border-brand-blue/80 p-4 rounded-3xl min-h-[250px] flex flex-col items-center">
+                        <div class="bg-brand-blue text-slate-800 font-bold border-2 border-slate-800 px-4 py-1 rounded-full text-center text-sm mb-4">
+                            💬 Giving Opinion (<span id="count-giving">0</span>)
+                        </div>
+                        <div class="w-full space-y-2 drop-area" id="zone-giving"></div>
+                    </div>
+
+                    <!-- COLUMN 3: BASKET AGREE/DISAGREE -->
+                    <div id="basket-react" data-category="react" class="drop-zone bg-brand-pink/10 border-4 border-dashed border-brand-pink/80 p-4 rounded-3xl min-h-[250px] flex flex-col items-center">
+                        <div class="bg-brand-pink text-white font-bold border-2 border-slate-800 px-4 py-1 rounded-full text-center text-sm mb-4">
+                            🤝 Agree / Disagree (<span id="count-react">0</span>)
+                        </div>
+                        <div class="w-full space-y-2 drop-area" id="zone-react"></div>
+                    </div>
+
+                </div>
+
+                <!-- CARDS SUPPLY AREA -->
+                <div class="bg-slate-50 border-4 border-slate-800 rounded-2xl p-4">
+                    <h4 class="font-bold text-center text-slate-700 mb-4">🗂️ Kartu Tersedia (Seret atau Klik ini):</h4>
+                    <div id="cards-supply" class="flex flex-wrap gap-3 justify-center min-h-[100px] p-2 bg-white rounded-xl border border-dashed border-slate-400">
+                        <!-- Populated Dynamically -->
+                    </div>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="flex justify-between items-center mt-8 pt-4 border-t-4 border-slate-100">
+                    <button onclick="resetDragGame()" class="bg-slate-200 border-2 border-slate-800 px-4 py-2 rounded-xl font-bold text-slate-700 active:scale-95 transition">🔄 Reset Game</button>
+                    <button onclick="checkDragGame()" class="bg-brand-purple border-4 border-slate-800 px-6 py-3 rounded-xl font-bold text-slate-800 bubbly-shadow hover:scale-105 active:scale-95 transition">❤️ Periksa Jawaban!</button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ================= SECTION 4: RESULT & CERTIFICATE ================= -->
+        <section id="section-result" class="tab-content hidden animate-fadeIn">
+            <div class="bg-white border-4 border-slate-800 rounded-3xl p-8 mb-8 bubbly-shadow text-center">
+                <div class="mb-6">
+                    <div class="text-7xl">🎉🏆🎊</div>
+                    <h2 class="text-4xl font-black text-slate-800 mt-4">Keren Banget!</h2>
+                    <p class="text-slate-600">Kamu telah menyelesaikan seluruh materi dan latihan soal.</p>
+                </div>
+
+                <!-- Total Score Display -->
+                <div class="bg-brand-yellow/20 border-4 border-slate-800 rounded-2xl p-6 max-w-sm mx-auto mb-8">
+                    <span class="block text-slate-600 font-bold text-lg">TOTAL SKOR KAMU:</span>
+                    <span class="text-6xl font-black text-brand-darkpink" id="final-total-score">0</span>
+                    <span class="block text-slate-500 font-bold mt-2">(Pilihan Ganda + Match Game)</span>
+                </div>
+
+                <!-- Cute Interactive Certificate Card -->
+                <div id="certificate-box" class="bg-amber-50 border-8 border-double border-brand-pink rounded-3xl p-6 max-w-2xl mx-auto shadow-2xl relative text-left">
+                    <!-- Watermark Logo -->
+                    <div class="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
+                        <svg class="w-64 h-64" viewBox="0 0 100 100" fill="#E11D48">
+                            <path d="M50 15 L80 45 L50 75 L20 45 Z" />
+                        </svg>
+                    </div>
+
+                    <div class="text-center border-b-4 border-brand-pink/50 pb-4 mb-4">
+                        <span class="text-brand-pink font-bold text-lg tracking-widest block">CERTIFICATE OF AWESOMENESS</span>
+                        <h3 class="text-2xl font-black text-slate-800">English Star Student</h3>
+                    </div>
+
+                    <p class="text-center text-slate-600 italic">Sertifikat ini diberikan dengan penuh bangga kepada:</p>
+                    
+                    <!-- Editable Name Field -->
+                    <div class="my-6 text-center">
+                        <input type="text" id="student-name" value="[Tulis Namamu di Sini]" class="bg-transparent border-b-4 border-dashed border-brand-purple text-3xl font-bold text-brand-darkpink text-center focus:outline-none w-full max-w-md" onfocus="this.value=''" />
+                    </div>
+
+                    <p class="text-center text-slate-700 text-md px-6 leading-relaxed">
+                        Telah berhasil menyelesaikan pembelajaran interaktif materi <br>
+                        <strong>"Asking & Giving Opinion" Kelas 8</strong> dengan sangat baik!
+                    </p>
+
+                    <div class="flex justify-between items-end mt-10">
+                        <div>
+                            <p class="text-xs text-slate-500">Tanggal:</p>
+                            <p class="font-bold text-sm text-slate-700" id="cert-date">-- Juli 2026</p>
+                        </div>
+                        <div class="text-center relative">
+                            <!-- Signature Mascot -->
+                            <div class="text-xs text-brand-pink italic font-bold">Miss Tari</div>
+                            <div class="w-16 h-8 border-b-2 border-slate-800 mx-auto transform -rotate-6">✍🏼</div>
+                            <p class="text-xs text-slate-500 mt-1 font-bold">Guru Bahasa Inggris</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex gap-4 justify-center">
+                    <button onclick="window.print()" class="bg-brand-pink text-white border-2 border-slate-800 px-6 py-2 rounded-xl font-bold hover:scale-105 active:scale-95 transition">
+                        🖨️ Cetak / Simpan PDF
+                    </button>
+                    <button onclick="restartAll()" class="bg-slate-200 border-2 border-slate-800 px-6 py-2 rounded-xl font-bold hover:scale-105 active:scale-95 transition">
+                        🔄 Ulangi Dari Awal
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-slate-500 text-sm mt-12">
+        <p>© 2026 English Class Grade 8. Designed with ❤️ by Miss Tari.</p>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // --- 1. DATA KUIS PILIHAN GANDA (10 Soal) ---
+        const pgData = [
+            {
+                q: "What is the best phrase to start asking for someone's opinion?",
+                o: ["A. I believe you are wrong.", "B. What do you think about...?", "C. In my opinion, it is nice.", "D. I don't think so."],
+                a: 1,
+                e: '"What do you think about...?" adalah kalimat standar yang digunakan untuk menanyakan pendapat (Asking Opinion).'
+            },
+            {
+                q: "Dina: '... our new school uniform?' <br>Rian: 'I think it looks cool and comfortable.'",
+                o: ["A. What is your opinion about", "B. I don't care about", "C. Would you like to buy", "D. May I have"],
+                a: 0,
+                e: 'Rian menjawab dengan opini ("I think..."), sehingga Dina membutuhkan kalimat tanya pendapat: "What is your opinion about...?"'
+            },
+            {
+                q: "Clara: 'How do you feel about the spicy fried rice?' <br>Budi: '... it is too spicy but extremely delicious.'",
+                o: ["A. You can have it", "B. In my opinion", "C. I disagree that", "D. Can you buy"],
+                a: 1,
+                e: '"In my opinion" digunakan sebagai pembuka sebelum memberikan pendapat (Giving Opinion).'
+            },
+            {
+                q: "Which expression shows that you AGREE with an opinion?",
+                o: ["A. I disagree with you.", "B. I don't think that is true.", "C. You are absolutely right!", "D. Personally, I don't like it."],
+                a: 2,
+                e: '"You are absolutely right!" adalah bentuk persetujuan (Agreeing Opinion).'
+            },
+            {
+                q: "Leo: 'I think playing mobile games all night is fine.' <br>Siti: '... It is bad for your health and eyes.'",
+                o: ["A. I totally agree with you.", "B. I don't think so.", "C. That's a good opinion.", "D. In my view, yes."],
+                a: 1,
+                e: 'Siti menolak pendapat Leo karena tidak baik bagi kesehatan, maka ekspresi yang tepat adalah ketidaksetujuan: "I don't think so."'
+            },
+            {
+                q: "Alex: 'Do you think English is an easy subject?' <br>Rara: '... It just needs regular practice.'",
+                o: ["A. Let's study English.", "B. I can buy an English book.", "C. Yes, I believe so.", "D. I don't want to know."],
+                a: 2,
+                e: '"Yes, I believe so" menunjukkan keyakinan/pendapat setuju bahwa Bahasa Inggris itu mudah jika rajin belajar.'
+            },
+            {
+                q: "Complete this giving opinion phrase: 'Personally, I ... that the movie was amazing.'",
+                o: ["A. feel", "B. ask", "C. want", "D. look"],
+                a: 0,
+                e: 'Kalimat standar Giving Opinion adalah "Personally, I feel that..."'
+            },
+            {
+                q: "Which of the following is NOT an expression of asking opinion?",
+                o: ["A. What do you think?", "B. How do you feel about this?", "C. What's your view?", "D. I disagree with you."],
+                a: 3,
+                e: '"I disagree with you" adalah penolakan pendapat (Disagreeing), bukan kalimat bertanya.'
+            },
+            {
+                q: "Hendra: 'What do you think of this classroom?' <br>Santi: '... it is clean and tidy.'",
+                o: ["A. I believe", "B. Let's clean it", "C. I don't agree", "D. I want to ask"],
+                a: 0,
+                e: '"I believe" dapat menjadi bentuk Giving Opinion yang senada dengan "I think".'
+            },
+            {
+                q: "Sandi: 'I think learning online is very exciting!' <br>Tio: '... I can easily get distracted while studying.'",
+                o: ["A. I completely agree.", "B. I'm not sure about that.", "C. That is perfect.", "D. In my opinion, yes."],
+                a: 1,
+                e: 'Tio merasa mudah terdistraksi (tidak setuju/ragu bahwa belajar online itu menyenangkan), sehingga jawaban yang pas adalah "I\'m not sure about that."'
+            }
+        ];
+
+        // --- 2. DATA DRAG & DROP GAME (10 Soal) ---
+        const dragData = [
+            { id: "d1", text: "What do you think of...?", cat: "asking" },
+            { id: "d2", text: "In my opinion,...", cat: "giving" },
+            { id: "d3", text: "You're absolutely right!", cat: "react" },
+            { id: "d4", text: "How do you feel about...?", cat: "asking" },
+            { id: "d5", text: "Personally, I feel that...", cat: "giving" },
+            { id: "d6", text: "I don't think so.", cat: "react" },
+            { id: "d7", text: "What is your opinion on...?", cat: "asking" },
+            { id: "d8", text: "I believe that...", cat: "giving" },
+            { id: "d9", text: "I completely disagree.", cat: "react" },
+            { id: "d10", text: "Do you think...?", cat: "asking" }
+        ];
+
+        // State variables
+        let currentPGIndex = 0;
+        let pgSelectedAnswers = Array(10).fill(null);
+        let pgScore = 0;
+        let dragScore = 0;
+
+        let selectedDragCardId = null; // For click-to-select mobile fallback
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            renderPGQuestion();
+            initDragGame();
+            
+            // Set current date on certificate
+            const dateObj = new Date();
+            const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            document.getElementById('cert-date').innerText = `${dateObj.getDate()} ${months[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+        }
+
+        // --- NAV TABS LOGIC ---
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            });
+
+            // Deactivate all tab buttons styling
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-purple', 'bg-brand-pink', 'bg-brand-blue');
+                btn.classList.add('bg-white');
+            });
+
+            // Show & style active
+            if(tabName === 'materi') {
+                document.getElementById('section-materi').classList.remove('hidden');
+                document.getElementById('section-materi').classList.add('block');
+                document.getElementById('btn-materi').className = "tab-btn bg-brand-purple border-4 border-slate-800 px-6 py-3 rounded-2xl font-bold text-lg text-slate-800 bubbly-shadow transform hover:scale-105 transition active:scale-95";
+            } else if(tabName === 'kuis-pg') {
+                document.getElementById('section-kuis-pg').classList.remove('hidden');
+                document.getElementById('section-kuis-pg').classList.add('block');
+                document.getElementById('btn-kuis-pg').className = "tab-btn bg-brand-blue border-4 border-slate-800 px-6 py-3 rounded-2xl font-bold text-lg text-slate-800 bubbly-shadow transform hover:scale-105 transition active:scale-95";
+                renderPGQuestion();
+            } else if(tabName === 'kuis-drag') {
+                document.getElementById('section-kuis-drag').classList.remove('hidden');
+                document.getElementById('section-kuis-drag').classList.add('block');
+                document.getElementById('btn-kuis-drag').className = "tab-btn bg-brand-pink text-white border-4 border-slate-800 px-6 py-3 rounded-2xl font-bold text-lg bubbly-shadow transform hover:scale-105 transition active:scale-95";
+            } else if(tabName === 'result') {
+                document.getElementById('section-result').classList.remove('hidden');
+                document.getElementById('section-result').classList.add('block');
+                calculateTotalScore();
+            }
+        }
+
+        // --- PILIHAN GANDA LOGIC ---
+        function renderPGQuestion() {
+            const data = pgData[currentPGIndex];
+            
+            // Set Progress Text
+            document.getElementById('pg-progress').innerText = `Pertanyaan ${currentPGIndex + 1} / 10`;
+            
+            // Set Question Text
+            document.getElementById('pg-question').innerHTML = data.q;
+            
+            // Set Options
+            const optionsBox = document.getElementById('pg-options');
+            optionsBox.innerHTML = '';
+            
+            data.o.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-2xl border-4 border-slate-800 font-bold transition flex justify-between items-center bg-white bubbly-shadow hover:bg-slate-50`;
+                btn.innerHTML = `<span>${option}</span>`;
+                btn.onclick = () => selectPGAnswer(index);
+                
+                // Keep selected/checked state if already answered
+                if (pgSelectedAnswers[currentPGIndex] !== null) {
+                    btn.disabled = true;
+                    if (index === data.a) {
+                        btn.className = `w-full text-left p-4 rounded-2xl border-4 border-emerald-500 font-bold bg-emerald-50 text-emerald-800 flex justify-between items-center`;
+                        btn.innerHTML += `<span class="text-xl">✅ Correct</span>`;
+                    } else if (index === pgSelectedAnswers[currentPGIndex]) {
+                        btn.className = `w-full text-left p-4 rounded-2xl border-4 border-rose-500 font-bold bg-rose-50 text-rose-800 flex justify-between items-center`;
+                        btn.innerHTML += `<span class="text-xl">❌ Incorrect</span>`;
+                    } else {
+                        btn.className = `w-full text-left p-4 rounded-2xl border-2 border-slate-200 text-slate-400 font-bold flex justify-between items-center cursor-not-allowed`;
+                    }
+                }
+                
+                optionsBox.appendChild(btn);
+            });
+
+            // Feedback Display
+            const feedbackBox = document.getElementById('pg-feedback');
+            if (pgSelectedAnswers[currentPGIndex] !== null) {
+                feedbackBox.classList.remove('hidden');
+                if (pgSelectedAnswers[currentPGIndex] === data.a) {
+                    feedbackBox.className = "mt-6 p-4 rounded-2xl border-4 border-emerald-500 bg-emerald-50 text-emerald-900";
+                    feedbackBox.innerHTML = `🌟 <strong>Hebat! Jawabanmu Benar!</strong><br><span class="text-sm mt-1 block">${data.e}</span>`;
+                } else {
+                    feedbackBox.className = "mt-6 p-4 rounded-2xl border-4 border-rose-500 bg-rose-50 text-rose-900";
+                    feedbackBox.innerHTML = `🧐 <strong>Kurang Tepat, Jangan Menyerah!</strong> Jawaban yang benar adalah opsi <strong>${String.fromCharCode(65 + data.a)}</strong>.<br><span class="text-sm mt-1 block">${data.e}</span>`;
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Prev/Next Button Visibility
+            document.getElementById('btn-pg-prev').style.display = currentPGIndex === 0 ? 'none' : 'block';
+            
+            if (currentPGIndex === 9) {
+                document.getElementById('btn-pg-next').innerText = "Selesai & Lanjut Cocokkan Kartu! 🏁";
+                document.getElementById('btn-pg-next').className = "bg-brand-purple border-4 border-slate-800 px-6 py-2 rounded-xl font-bold text-slate-800 hover:scale-105 active:scale-95 transition bubbly-shadow";
+            } else {
+                document.getElementById('btn-pg-next').innerText = "Selanjutnya ➡️";
+                document.getElementById('btn-pg-next').className = "bg-brand-blue border-2 border-slate-800 px-6 py-2 rounded-xl font-bold text-slate-800 hover:scale-105 active:scale-95 transition";
+            }
+
+            updatePGScore();
+        }
+
+        function selectPGAnswer(answerIndex) {
+            if (pgSelectedAnswers[currentPGIndex] !== null) return; // Prevent changing answer
+            
+            pgSelectedAnswers[currentPGIndex] = answerIndex;
+            playChirpSound(answerIndex === pgData[currentPGIndex].a);
+            renderPGQuestion();
+        }
+
+        function prevPGQuestion() {
+            if (currentPGIndex > 0) {
+                currentPGIndex--;
+                renderPGQuestion();
+            }
+        }
+
+        function nextPGQuestion() {
+            if (currentPGIndex < 9) {
+                currentPGIndex++;
+                renderPGQuestion();
+            } else {
+                // Done PG, shift to Drag Tab
+                switchTab('kuis-drag');
+            }
+        }
+
+        function updatePGScore() {
+            let correctCount = 0;
+            pgSelectedAnswers.forEach((ans, idx) => {
+                if (ans === pgData[idx].a) correctCount++;
+            });
+            pgScore = correctCount * 10;
+            document.getElementById('current-score-text').innerText = pgScore;
+        }
+
+
+        // --- DRAG AND DROP LOGIC (With Tap-to-Place mobile safety) ---
+        function initDragGame() {
+            const supplyArea = document.getElementById('cards-supply');
+            supplyArea.innerHTML = '';
+            
+            // Reset Basket Contents
+            document.getElementById('zone-asking').innerHTML = '';
+            document.getElementById('zone-giving').innerHTML = '';
+            document.getElementById('zone-react').innerHTML = '';
+            updateBasketCounts();
+
+            // Shuffle cards
+            const shuffled = [...dragData].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach(card => {
+                const cardEl = document.createElement('div');
+                cardEl.id = card.id;
+                cardEl.draggable = true;
+                cardEl.className = "drag-card bg-white border-2 border-slate-800 px-4 py-2 rounded-xl shadow-sm text-sm font-bold text-slate-700 select-none hover:bg-slate-100 transition";
+                cardEl.innerText = card.text;
+                
+                // Drag start event
+                cardEl.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', card.id);
+                    cardEl.classList.add('opacity-50');
+                });
+
+                cardEl.addEventListener('dragend', () => {
+                    cardEl.classList.remove('opacity-50');
+                });
+
+                // Tap-to-Place Selector
+                cardEl.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectDragCard(cardEl);
+                });
+
+                supplyArea.appendChild(cardEl);
+            });
+
+            // Set up Drop Zone Handlers
+            setupDropZones();
+        }
+
+        function selectDragCard(cardEl) {
+            // Unselect previous
+            if (selectedDragCardId) {
+                const prevEl = document.getElementById(selectedDragCardId);
+                if (prevEl) prevEl.classList.remove('selected-card');
+            }
+
+            // If click same, just toggle select
+            if (selectedDragCardId === cardEl.id) {
+                selectedDragCardId = null;
+                return;
+            }
+
+            selectedDragCardId = cardEl.id;
+            cardEl.classList.add('selected-card');
+        }
+
+        function setupDropZones() {
+            const zones = document.querySelectorAll('.drop-zone');
+            
+            zones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    const cardId = e.dataTransfer.getData('text/plain');
+                    moveCardToZone(cardId, zone);
+                });
+
+                // Click-to-place handler
+                zone.addEventListener('click', () => {
+                    if (selectedDragCardId) {
+                        moveCardToZone(selectedDragCardId, zone);
+                        // Clean up selection
+                        const el = document.getElementById(selectedDragCardId);
+                        if (el) el.classList.remove('selected-card');
+                        selectedDragCardId = null;
+                    }
+                });
+            });
+
+            // Click outside cards cancels selection
+            document.addEventListener('click', () => {
+                if (selectedDragCardId) {
+                    const el = document.getElementById(selectedDragCardId);
+                    if (el) el.classList.remove('selected-card');
+                    selectedDragCardId = null;
+                }
+            });
+        }
+
+        function moveCardToZone(cardId, zone) {
+            const cardEl = document.getElementById(cardId);
+            if (!cardEl) return;
+
+            const category = zone.getAttribute('data-category');
+            const subZone = zone.querySelector('.drop-area');
+            
+            // Append styled differently in basket
+            cardEl.classList.remove('bg-white', 'border-2');
+            
+            // Apply theme styling matching the basket
+            if(category === 'asking') {
+                cardEl.className = "drag-card bg-brand-yellow/80 border-2 border-slate-800 px-4 py-2 rounded-xl text-sm font-bold text-slate-800 block w-full text-center transition";
+            } else if(category === 'giving') {
+                cardEl.className = "drag-card bg-brand-blue/80 border-2 border-slate-800 px-4 py-2 rounded-xl text-sm font-bold text-slate-800 block w-full text-center transition";
+            } else if(category === 'react') {
+                cardEl.className = "drag-card bg-brand-pink/80 border-2 border-slate-800 px-4 py-2 rounded-xl text-sm font-bold text-white block w-full text-center transition";
+            }
+
+            subZone.appendChild(cardEl);
+            updateBasketCounts();
+        }
+
+        function updateBasketCounts() {
+            document.getElementById('count-asking').innerText = document.getElementById('zone-asking').children.length;
+            document.getElementById('count-giving').innerText = document.getElementById('zone-giving').children.length;
+            document.getElementById('count-react').innerText = document.getElementById('zone-react').children.length;
+        }
+
+        function resetDragGame() {
+            initDragGame();
+            dragScore = 0;
+        }
+
+        function checkDragGame() {
+            let correct = 0;
+            let totalCardsInBaskets = 0;
+
+            // List of drop zones to check
+            const zones = [
+                { id: 'zone-asking', cat: 'asking' },
+                { id: 'zone-giving', cat: 'giving' },
+                { id: 'zone-react', cat: 'react' }
+            ];
+
+            zones.forEach(zone => {
+                const children = document.getElementById(zone.id).children;
+                totalCardsInBaskets += children.length;
+                
+                for(let card of children) {
+                    const originalData = dragData.find(d => d.id === card.id);
+                    if(originalData && originalData.cat === zone.cat) {
+                        correct++;
+                        card.classList.add('border-emerald-500', 'border-4');
+                        card.innerHTML = `${card.innerText} <span class="float-right">✅</span>`;
+                    } else {
+                        card.classList.add('border-rose-500', 'border-4');
+                        card.innerHTML = `${card.innerText} <span class="float-right">❌</span>`;
+                    }
+                }
+            });
+
+            if (totalCardsInBaskets < 10) {
+                alert("Ada kartu yang belum dikelompokkan nih! Letakkan semua kartu ke dalam keranjang dulu ya.");
+                return;
+            }
+
+            dragScore = correct * 10;
+            playChirpSound(dragScore === 100);
+
+            // Show Sweet Alert like Dialog
+            setTimeout(() => {
+                alert(`Kamu berhasil mencocokkan ${correct} dari 10 kartu dengan benar! Skor kamu untuk segmen ini: ${dragScore}/100.`);
+                switchTab('result');
+            }, 300);
+        }
+
+        // --- SCORE & RESTART ---
+        function calculateTotalScore() {
+            const finalScore = Math.round((pgScore + dragScore) / 2);
+            document.getElementById('final-total-score').innerText = finalScore;
+            
+            // Adjust certificate feedback
+            if (finalScore >= 80) {
+                document.getElementById('student-name').className = "bg-transparent border-b-4 border-dashed border-emerald-400 text-3xl font-bold text-emerald-600 text-center focus:outline-none w-full max-w-md";
+            } else if (finalScore >= 60) {
+                document.getElementById('student-name').className = "bg-transparent border-b-4 border-dashed border-brand-purple text-3xl font-bold text-brand-purple text-center focus:outline-none w-full max-w-md";
+            } else {
+                document.getElementById('student-name').className = "bg-transparent border-b-4 border-dashed border-rose-400 text-3xl font-bold text-rose-500 text-center focus:outline-none w-full max-w-md";
+            }
+        }
+
+        function restartAll() {
+            currentPGIndex = 0;
+            pgSelectedAnswers = Array(10).fill(null);
+            pgScore = 0;
+            dragScore = 0;
+            document.getElementById('student-name').value = "[Tulis Namamu di Sini]";
+            initDragGame();
+            switchTab('materi');
+        }
+
+
+        // --- WEB AUDIO API (Sfx Ceria Tanpa Aset Eksternal) ---
+        let audioCtx = null;
+        function playChirpSound(isSuccess) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                if (isSuccess) {
+                    // Cute chime
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.5);
+                } else {
+                    // Sad buzzer
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, audioCtx.currentTime); // A3
+                    osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                }
+            } catch (e) {
+                // Audio context not allowed or supported, ignore
+            }
+        }
+    </script>
+</body>
+</html>
